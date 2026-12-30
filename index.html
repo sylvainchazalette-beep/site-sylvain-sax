@@ -517,6 +517,19 @@ if (localStorage.getItem('consentement-cookies') === 'accepte') {
 }
 </script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLSFZNRP"></script>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('consent', 'revoke');
+fbq('init', '1649087156463619');
+if (localStorage.getItem('consentement-cookies') === 'accepte') {
+  fbq('consent', 'grant');
+  fbq('track', 'PageView');
+}
+</script>
 </head>
 <body>
 
@@ -1192,6 +1205,8 @@ demandeForm.addEventListener('submit', function (e) {
   }).then(function (response) {
     if (!response.ok) throw new Error('Envoi refusé');
     demandeForm.hidden = true;
+    if (window.fbq) fbq('track', 'Lead');
+    if (window.gtag) gtag('event', 'generate_lead');
     var success = document.getElementById('form-success');
     success.hidden = false;
     success.focus();
@@ -1226,6 +1241,7 @@ document.getElementById('form-again').addEventListener('click', function () {
   document.getElementById('consent-ok').addEventListener('click', function () {
     localStorage.setItem('consentement-cookies', 'accepte');
     gtag('consent', 'update', { 'analytics_storage': 'granted' });
+    if (window.fbq) { fbq('consent', 'grant'); fbq('track', 'PageView'); }
     box.hidden = true;
   });
   document.getElementById('consent-no').addEventListener('click', function () {
