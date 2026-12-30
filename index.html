@@ -488,14 +488,34 @@ footer a:hover{text-decoration:underline}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+.consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:90;max-width:560px;margin:0 auto;background:#1B2A3A;color:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 18px 50px rgba(27,42,58,.35);font-size:15px;line-height:1.5}
+.consent p{margin:0 0 14px}
+.consent .row{display:flex;gap:10px;flex-wrap:wrap}
+.consent button{border:0;border-radius:999px;padding:10px 22px;font:inherit;font-weight:600;cursor:pointer}
+.consent .ok{background:#3CD3BC;color:#1B2A3A}
+.consent .no{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
 @media print{
-  nav,.callbar,.hero .photo,.embed-frame{display:none!important}
+  nav,.callbar,.hero .photo,.embed-frame,.consent{display:none!important}
   body,section,footer,.moment,.avis-card,.video-card,.faq details,.note,.genres span,.channels a{background:#fff!important;color:#1B2A3A!important}
   .head p,.split p,.moment p,.avis-card figcaption span,.zone p,.faq details p,.video-body p,.contact-grid .lead,footer{color:#33475B!important}
   section{padding:32px 0}
   .hero .inner{padding:32px 0}
 }
 </style>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied'
+});
+if (localStorage.getItem('consentement-cookies') === 'accepte') {
+  gtag('consent', 'update', { 'analytics_storage': 'granted' });
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLSFZNRP"></script>
 </head>
 <body>
 
@@ -1190,6 +1210,28 @@ document.getElementById('form-again').addEventListener('click', function () {
   demandeForm.hidden = false;
   document.getElementById('nom').focus();
 });
+</script>
+<div class="consent" id="consent" hidden role="dialog" aria-label="Consentement aux cookies">
+  <p>Ce site utilise des cookies de mesure d'audience pour comprendre comment il est consulté. Vous pouvez accepter ou refuser, sans conséquence sur votre navigation.</p>
+  <div class="row">
+    <button type="button" class="ok" id="consent-ok">Accepter</button>
+    <button type="button" class="no" id="consent-no">Refuser</button>
+  </div>
+</div>
+<script>
+(function () {
+  var box = document.getElementById('consent');
+  if (!localStorage.getItem('consentement-cookies')) box.hidden = false;
+  document.getElementById('consent-ok').addEventListener('click', function () {
+    localStorage.setItem('consentement-cookies', 'accepte');
+    gtag('consent', 'update', { 'analytics_storage': 'granted' });
+    box.hidden = true;
+  });
+  document.getElementById('consent-no').addEventListener('click', function () {
+    localStorage.setItem('consentement-cookies', 'refuse');
+    box.hidden = true;
+  });
+})();
 </script>
 </body>
 </html>
