@@ -96,8 +96,10 @@ nav a.cta{
   text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
   border:1px solid rgba(244,248,250,.55);transition:background .2s,color .2s,border-color .2s;
 }
-.btn.solid{background:var(--turquoise);border-color:var(--turquoise);color:var(--ink)}
-.btn.solid:hover{background:#5CE0CC}
+.btn.solid{background:var(--turquoise);border-color:var(--turquoise);color:#1B2A3A}
+.btn.solid:hover{background:#5CE0CC;color:#1B2A3A}
+.hero .secondary a.btn.solid{color:#1B2A3A;text-decoration:none}
+.hero .secondary a.btn.solid:hover{color:#1B2A3A;text-decoration:none}
 /* ---------- Sections ---------- */
 section{padding:92px 0}
 section.alt{background:var(--navy)}
@@ -239,10 +241,10 @@ form[data-type-group="autre"] .moment-group-label{display:block}
 .hp{display:none}
 form .submit{
   width:100%;min-height:56px;border:0;border-radius:999px;cursor:pointer;
-  background:var(--turquoise);color:var(--ink);
+  background:var(--turquoise);color:#1B2A3A;
   font:inherit;font-size:13.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
 }
-form .submit:hover{background:#5CE0CC}
+form .submit:hover{background:#5CE0CC;color:#1B2A3A}
 form .submit:disabled{opacity:.65;cursor:wait}
 form .hint{margin:16px 0 0;font-size:13.5px;text-align:center;color:var(--gray)}
 form .hint a{color:#0B7A67;font-weight:600}
@@ -378,7 +380,7 @@ nav a.link.primary:hover,nav a.link.primary.active{background:var(--turquoise);b
     border-radius:999px;text-decoration:none;font-size:13px;font-weight:700;
     letter-spacing:.1em;text-transform:uppercase;text-align:center;
   }
-  .callbar .dispo{background:var(--turquoise);color:var(--ink)}
+  .callbar .dispo{background:var(--turquoise);color:#1B2A3A}
 }
 
 footer{background:var(--navy);padding:56px 0 52px;text-align:center;color:var(--muted);font-size:14.5px}
@@ -533,6 +535,41 @@ if (localStorage.getItem('consentement-cookies') === 'accepte') {
     <div class="note">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3CD3BC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
       <p><strong>Un cadre administratif carré :</strong> devis rapide, facturation avec TVA, attestation d'assurance RC Pro fournie. <strong>Sonorisation autonome incluse</strong>, système sans fil pour jouer au plus près de vos invités et micro à disposition pour vos discours.</p>
+    </div>
+    <div class="video-head">
+      <h3>En Photo/Vidéo</h3>
+      <p>Trois moments d’événements d’entreprise, en saxophone live.</p>
+    </div>
+    <div class="videos">
+      <article class="video-card">
+        <div class="embed-frame">
+          <iframe src="https://www.instagram.com/p/Df4NzArjvNh/embed/" title="Carousel Instagram : événement d’entreprise en saxophone live" loading="lazy" scrolling="no" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation" allowfullscreen></iframe>
+        </div>
+        <div class="video-body">
+          <p class="tag">@sylvain_sax</p>
+          <h4>Un événement d’entreprise en images</h4>
+        </div>
+      </article>
+
+      <article class="video-card">
+        <div class="embed-frame">
+          <iframe src="https://www.instagram.com/reel/DamsPpns3HV/embed/" title="Vidéo Instagram : événement d’entreprise chez Audi Nantes" loading="lazy" scrolling="no" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation" allowfullscreen></iframe>
+        </div>
+        <div class="video-body">
+          <p class="tag">@audinantes</p>
+          <h4>Audi Nantes</h4>
+        </div>
+      </article>
+
+      <article class="video-card">
+        <div class="embed-frame">
+          <iframe src="https://www.instagram.com/reel/DhF4OH1iBj6/embed/" title="Vidéo Instagram : événement d’entreprise chez Volkswagen VGRF Grand Ouest" loading="lazy" scrolling="no" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation" allowfullscreen></iframe>
+        </div>
+        <div class="video-body">
+          <p class="tag">@volkswagen_vgrfgrandouest</p>
+          <h4>Volkswagen VGRF Grand Ouest</h4>
+        </div>
+      </article>
     </div>
     <div class="section-cta">
       <a class="btn solid" href="#contact">Demander ma disponibilité</a>
