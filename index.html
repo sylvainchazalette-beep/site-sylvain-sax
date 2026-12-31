@@ -403,9 +403,9 @@ nav a.link.primary:hover,nav a.link.primary.active{background:var(--turquoise);b
   .choices{grid-template-columns:1fr;gap:12px}
   .choice{padding:20px 22px}
   .choice h2{font-size:23px}
-  nav a.link.primary{display:inline-flex;padding:8px 12px;font-size:12px;letter-spacing:.08em}
-  nav a.cta{display:none}
-  .brand{font-size:19px}
+  nav a.link.primary{display:inline-flex;align-items:center;min-height:42px;padding:8px 12px;font-size:12px;letter-spacing:.08em}
+  nav a.cta{display:inline-flex;align-items:center;min-height:42px;padding:9px 15px;font-size:12px;letter-spacing:.08em}
+  .brand{font-size:19px;white-space:nowrap}
   .section-cta .btn{width:100%;justify-content:center}
   nav .wrap{width:calc(100% - 28px)}
   section{padding:64px 0}
@@ -413,12 +413,19 @@ nav a.link.primary:hover,nav a.link.primary.active{background:var(--turquoise);b
   .proof{border-radius:22px;padding:12px 18px;max-width:100%}
 }
 @media(max-width:430px){
-  .brand{font-size:17px}
-  nav .wrap{gap:6px}
-  nav a.link.primary{padding:7px 10px;font-size:11px;letter-spacing:.06em}
+  .brand{font-size:15px}
+  nav .wrap{gap:5px}
+  nav a.link.primary{padding:7px 8px;font-size:10.5px;letter-spacing:.04em}
+  nav a.cta{padding:8px 11px;font-size:11px;letter-spacing:.05em}
   .eyebrow{font-size:11px;letter-spacing:.22em}
   .choice{padding:18px;gap:14px}
   .choice .ic{width:46px;height:46px}
+}
+@media(max-width:340px){
+  .brand{font-size:14px}
+  nav .wrap{gap:4px}
+  nav a.link.primary{padding:6px 7px;font-size:10px}
+  nav a.cta{padding:7px 9px;font-size:10.5px}
 }
 
 /* Barre d'action mobile */
