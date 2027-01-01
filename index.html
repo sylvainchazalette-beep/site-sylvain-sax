@@ -520,11 +520,19 @@ gtag('consent', 'default', {
   'ad_personalization': 'denied',
   'analytics_storage': 'denied'
 });
+gtag('js', new Date());
+gtag('config', 'G-EQ8XKW53Q6', { 'send_page_view': false });
 if (localStorage.getItem('consentement-cookies') === 'accepte') {
-  gtag('consent', 'update', { 'analytics_storage': 'granted' });
+  gtag('consent', 'update', {
+    'ad_storage': 'granted',
+    'ad_user_data': 'granted',
+    'ad_personalization': 'granted',
+    'analytics_storage': 'granted'
+  });
+  gtag('event', 'page_view');
 }
 </script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MLSFZNRP"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQ8XKW53Q6"></script>
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
@@ -1257,7 +1265,13 @@ document.getElementById('form-again').addEventListener('click', function () {
   if (!localStorage.getItem('consentement-cookies')) box.hidden = false;
   document.getElementById('consent-ok').addEventListener('click', function () {
     localStorage.setItem('consentement-cookies', 'accepte');
-    gtag('consent', 'update', { 'analytics_storage': 'granted' });
+    gtag('consent', 'update', {
+      'ad_storage': 'granted',
+      'ad_user_data': 'granted',
+      'ad_personalization': 'granted',
+      'analytics_storage': 'granted'
+    });
+    gtag('event', 'page_view');
     if (window.fbq) { fbq('consent', 'grant'); fbq('track', 'PageView'); }
     box.hidden = true;
   });
